@@ -157,6 +157,7 @@ class CashFlowUpdate(Wizard):
         cashflow_accounts = BankAccountCashflow.search([
             ('company', '=', Transaction().context.get('company', -1)),
             ('bank_account.active', '=', True),
+            ('account', '!=', None),
             ])
         accounts = set([c.account for c in cashflow_accounts])
 
