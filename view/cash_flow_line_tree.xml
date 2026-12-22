@@ -12,4 +12,5 @@
     <field name="amount"/>
     <field name="balance"/>
     <field name="company" tree_invisible="1"/>
+    <field name="overdue" tree_invisible="1"/>
 </tree>

@@ -49,7 +49,27 @@ msgstr "Calculat pel sistema"
 msgctxt ""
 "field:account.cashflow.line.forecast.context,cumulate_by_bank_account:"
 msgid "Cumulate by Bank Account"
-msgstr "Acumular per comptes bancari"
+msgstr "Acumula per compte bancari"
+
+msgctxt "field:account.cashflow.line.forecast.context,cumulate_by_party:"
+msgid "Cumulate by Party"
+msgstr "Acumula per tercer"
+
+msgctxt "field:account.cashflow.line.forecast,opening:"
+msgid "Opening Balance"
+msgstr "Saldo inicial"
+
+msgctxt "field:account.cashflow.line.forecast,overdue:"
+msgid "Overdue"
+msgstr "Vençut"
+
+msgctxt "field:account.cashflow.move.update.start,sales:"
+msgid "Sales"
+msgstr "Vendes"
+
+msgctxt "field:account.cashflow.move.update.start,purchases:"
+msgid "Purchases"
+msgstr "Compres"
 
 msgctxt "field:account.cashflow.move,account:"
 msgid "Account"
@@ -103,6 +123,10 @@ msgctxt "field:account.cashflow.move.update.start,date:"
 msgid "Date"
 msgstr "Data"
 
+msgctxt "field:account.cashflow.move.update.start,include_overdue:"
+msgid "Include Earlier Overdue Items"
+msgstr "Inclou els vençuts anteriors"
+
 msgctxt "field:account.cashflow.move.update.start,invoices:"
 msgid "Invoices"
 msgstr "Factures"
@@ -110,6 +134,22 @@ msgstr "Factures"
 msgctxt "field:bank.account,account:"
 msgid "Account"
 msgstr "Compte"
+
+msgctxt "help:account.cashflow.move.update.start,include_overdue:"
+msgid "Also include outstanding items already overdue and due before the selected date."
+msgstr "Inclou també els cobraments i pagaments pendents que ja han vençut i tenen una data de venciment anterior a la indicada."
+
+msgctxt "help:account.cashflow.move.update.start,invoices:"
+msgid "Include outstanding amounts from posted, unreconciled entries with a due date."
+msgstr "Inclou els imports pendents dels apunts comptabilitzats i no conciliats que tenen data de venciment."
+
+msgctxt "help:account.cashflow.move.update.start,sales:"
+msgid "Include expected receipts for uninvoiced quantities on confirmed sales orders and those in progress."
+msgstr "Inclou els cobraments previstos per les quantitats pendents de facturar de les comandes de venda confirmades o en procés."
+
+msgctxt "help:account.cashflow.move.update.start,purchases:"
+msgid "Include expected payments for uninvoiced quantities on confirmed purchase orders and those in progress."
+msgstr "Inclou els pagaments previstos per les quantitats pendents de facturar de les comandes de compra confirmades o en procés."
 
 msgctxt "help:account.cashflow.move,system_computed:"
 msgid "Record computed by system"
