@@ -4,6 +4,16 @@
 <form>
     <label name="date"/>
     <field name="date"/>
+    <label name="include_overdue"/>
+    <field name="include_overdue"/>
     <label name="invoices"/>
     <field name="invoices"/>
+    <group id="sales" col="2" colspan="2">
+        <label name="sales"/>
+        <field name="sales"/>
+    </group>
+    <group id="purchases" col="2" colspan="2">
+        <label name="purchases"/>
+        <field name="purchases"/>
+    </group>
 </form>

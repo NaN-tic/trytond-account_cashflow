@@ -47,7 +47,6 @@ class Test(unittest.TestCase):
         accounts = get_accounts(company)
         receivable = accounts['receivable']
         revenue = accounts['revenue']
-        expense = accounts['expense']
         cash = accounts['cash']
 
         # Create parties
@@ -58,10 +57,6 @@ class Test(unittest.TestCase):
         # Create Bank Account
         Bank = Model.get('bank')
         BankAccount = Model.get('bank.account')
-        Number = Model.get('bank.account.number')
-        Bank = Model.get('bank')
-        BankAccount = Model.get('bank.account')
-        BankNumber = Model.get('bank.account.number')
         bparty = Party()
         bparty.name = 'Bank'
         bparty.save()
@@ -75,7 +70,7 @@ class Test(unittest.TestCase):
         bank_number = bank_account.numbers.new()
         bank_number.type = 'other'
         bank_number.number = 'not IBAN'
-        bank_account.account = receivable
+        bank_account.account = cash
         bank_account.save()
 
         # Create Moves to reconcile
@@ -99,20 +94,20 @@ class Test(unittest.TestCase):
         line.account = receivable
         line.debit = Decimal(42)
         line.party = customer
-        line.maturity_date = tomorrow
-        move.save()
+        line.maturity_date = yesterday
+        move.click('post')
         move = Move()
         move.period = period
         move.journal = journal_cash
         move.date = period.start_date
         line = move.lines.new()
         line.account = cash
-        line.debit = Decimal(40)
+        line.debit = Decimal(42)
         line = move.lines.new()
         line.account = receivable
-        line.credit = Decimal(40)
+        line.credit = Decimal(42)
         line.party = customer
-        move.save()
+        move.click('post')
 
         # Run Cashflow wizard
         cashflow = Wizard('account.cashflow.move.update')
@@ -124,4 +119,38 @@ class Test(unittest.TestCase):
         # Cash Flow Forecast
         CashFlowLineForecast = Model.get('account.cashflow.line.forecast')
         cforecasts = CashFlowLineForecast.find([])
-        self.assertEqual(len(cforecasts), 2)
+        opening, overdue = cforecasts
+        self.assertTrue(opening.opening)
+        self.assertFalse(opening.overdue)
+        self.assertTrue(overdue.overdue)
+        self.assertEqual(overdue.balance, Decimal(84))
+
+        manual = CashFlowMove(planned_date=tomorrow, amount=Decimal(-10),
+            account=receivable, party=customer)
+        manual.save()
+        with config.set_context(cumulate_by_party=True):
+            Forecast = Model.get('account.cashflow.line.forecast')
+            lines = Forecast.find([('party', '=', customer.id)])
+            self.assertEqual([l.balance for l in lines], [42, 32])
+
+        cashflow = Wizard('account.cashflow.move.update')
+        cashflow.form.include_overdue = False
+        cashflow.execute('calculate')
+        self.assertEqual(len(CashFlowMove.find([])), 2)
+        cashflow = Wizard('account.cashflow.move.update')
+        cashflow.form.date = yesterday
+        cashflow.form.include_overdue = False
+        cashflow.execute('calculate')
+        self.assertEqual(len(CashFlowMove.find([])), 3)
+
+        cashflow = Wizard('account.cashflow.move.update')
+        cashflow.form.invoices = False
+        cashflow.execute('calculate')
+        self.assertEqual(len(CashFlowMove.find([])), 2)
+        Wizard('account.move.reconcile_lines',
+            Line.find([('account', '=', receivable.id)]))
+        cashflow = Wizard('account.cashflow.move.update')
+        cashflow.form.date = yesterday
+        cashflow.execute('calculate')
+        self.assertEqual(len(CashFlowMove.find([])), 2)
+        self.assertEqual(CashFlowLineForecast.find([])[-1].balance, 32)
