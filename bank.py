@@ -67,3 +67,12 @@ class BankAccountCashflow(ModelSQL, CompanyValueMixin):
                 cursor.execute(*sql_table.insert(
                         columns=[Column(sql_table, c) for c in columns+['company', 'bank_account']],
                         values=query))
+
+    def get_rec_name(self, name):
+        if self.bank_account:
+            return self.bank_account.rec_name
+        return super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('bank_account.rec_name', *clause[1:])]
