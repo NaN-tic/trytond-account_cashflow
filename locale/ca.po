@@ -185,3 +185,35 @@ msgstr "Calcula"
 msgctxt "wizard_button:account.cashflow.move.update,start,end:"
 msgid "Cancel"
 msgstr "Cancel·la"
+
+msgctxt "field:bank.account,accounts:"
+msgid "Accounts"
+msgstr "Comptes"
+
+msgctxt "field:bank.account.cashflow,bank_account:"
+msgid "Bank Account"
+msgstr "Comptes bancaris"
+
+msgctxt "model:account.cashflow.line.forecast,string:"
+msgid "Account Cashflow Line Forecast"
+msgstr "Previsió del flux de caixa"
+
+msgctxt "model:account.cashflow.line.forecast.context,string:"
+msgid "Account Cashflow Line Forecast Context"
+msgstr "Context de la previsió del flux de caixa"
+
+msgctxt "model:account.cashflow.move,string:"
+msgid "Account Cashflow Move"
+msgstr "Moviments del flux de caixa"
+
+msgctxt "model:account.cashflow.move.update.start,string:"
+msgid "Account Cashflow Move Update Start"
+msgstr "Actualitza els moviments del flux de caixa"
+
+msgctxt "model:bank.account.cashflow,string:"
+msgid "Bank Account Cashflow"
+msgstr "Flux de caixa del compte bancari"
+
+msgctxt "model:ir.rule.group,name:rule_group_cash_flow_line"
+msgid "User in companies"
+msgstr "Usuari a les empreses"

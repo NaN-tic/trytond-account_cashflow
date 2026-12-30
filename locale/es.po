@@ -185,3 +185,35 @@ msgstr "Calcular"
 msgctxt "wizard_button:account.cashflow.move.update,start,end:"
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgctxt "field:bank.account,accounts:"
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgctxt "field:bank.account.cashflow,bank_account:"
+msgid "Bank Account"
+msgstr "Cuentas bancarias"
+
+msgctxt "model:account.cashflow.line.forecast,string:"
+msgid "Account Cashflow Line Forecast"
+msgstr "Previsión del flujo de caja"
+
+msgctxt "model:account.cashflow.line.forecast.context,string:"
+msgid "Account Cashflow Line Forecast Context"
+msgstr "Contexto de la previsión del flujo de caja"
+
+msgctxt "model:account.cashflow.move,string:"
+msgid "Account Cashflow Move"
+msgstr "Movimientos del flujo de caja"
+
+msgctxt "model:account.cashflow.move.update.start,string:"
+msgid "Account Cashflow Move Update Start"
+msgstr "Actualizar los movimientos del flujo de caja"
+
+msgctxt "model:bank.account.cashflow,string:"
+msgid "Bank Account Cashflow"
+msgstr "Flujo de caja de la cuenta bancaria"
+
+msgctxt "model:ir.rule.group,name:rule_group_cash_flow_line"
+msgid "User in companies"
+msgstr "Usuario en las empresas"
