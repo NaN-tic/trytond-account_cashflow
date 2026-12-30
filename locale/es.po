@@ -51,26 +51,6 @@ msgctxt ""
 msgid "Cumulate by Bank Account"
 msgstr "Acumular por cuenta bancaria"
 
-msgctxt "field:account.cashflow.line.forecast.context,cumulate_by_party:"
-msgid "Cumulate by Party"
-msgstr "Acumular por tercero"
-
-msgctxt "field:account.cashflow.line.forecast,opening:"
-msgid "Opening Balance"
-msgstr "Saldo inicial"
-
-msgctxt "field:account.cashflow.line.forecast,overdue:"
-msgid "Overdue"
-msgstr "Vencido"
-
-msgctxt "field:account.cashflow.move.update.start,sales:"
-msgid "Sales"
-msgstr "Ventas"
-
-msgctxt "field:account.cashflow.move.update.start,purchases:"
-msgid "Purchases"
-msgstr "Compras"
-
 msgctxt "field:account.cashflow.move,account:"
 msgid "Account"
 msgstr "Cuenta"
@@ -123,10 +103,6 @@ msgctxt "field:account.cashflow.move.update.start,date:"
 msgid "Date"
 msgstr "Fecha"
 
-msgctxt "field:account.cashflow.move.update.start,include_overdue:"
-msgid "Include Earlier Overdue Items"
-msgstr "Incluir los vencidos anteriores"
-
 msgctxt "field:account.cashflow.move.update.start,invoices:"
 msgid "Invoices"
 msgstr "Facturas"
@@ -134,22 +110,6 @@ msgstr "Facturas"
 msgctxt "field:bank.account,account:"
 msgid "Account"
 msgstr "Cuenta"
-
-msgctxt "help:account.cashflow.move.update.start,include_overdue:"
-msgid "Also include outstanding items already overdue and due before the selected date."
-msgstr "Incluye también los cobros y pagos pendientes que ya han vencido y tienen una fecha de vencimiento anterior a la indicada."
-
-msgctxt "help:account.cashflow.move.update.start,invoices:"
-msgid "Include outstanding amounts from posted, unreconciled entries with a due date."
-msgstr "Incluye los importes pendientes de los apuntes contabilizados y no conciliados que tienen fecha de vencimiento."
-
-msgctxt "help:account.cashflow.move.update.start,sales:"
-msgid "Include expected receipts for uninvoiced quantities on confirmed sales orders and those in progress."
-msgstr "Incluye los cobros previstos por las cantidades pendientes de facturar de los pedidos de venta confirmados o en proceso."
-
-msgctxt "help:account.cashflow.move.update.start,purchases:"
-msgid "Include expected payments for uninvoiced quantities on confirmed purchase orders and those in progress."
-msgstr "Incluye los pagos previstos por las cantidades pendientes de facturar de los pedidos de compra confirmados o en proceso."
 
 msgctxt "help:account.cashflow.move,system_computed:"
 msgid "Record computed by system"
@@ -225,3 +185,91 @@ msgstr "Calcular"
 msgctxt "wizard_button:account.cashflow.move.update,start,end:"
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgctxt "field:bank.account,accounts:"
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgctxt "field:bank.account.cashflow,bank_account:"
+msgid "Bank Account"
+msgstr "Cuentas bancarias"
+
+msgctxt "model:account.cashflow.line.forecast,string:"
+msgid "Account Cashflow Line Forecast"
+msgstr "Previsión del flujo de caja"
+
+msgctxt "model:account.cashflow.line.forecast.context,string:"
+msgid "Account Cashflow Line Forecast Context"
+msgstr "Contexto de la previsión del flujo de caja"
+
+msgctxt "model:account.cashflow.move,string:"
+msgid "Account Cashflow Move"
+msgstr "Movimientos del flujo de caja"
+
+msgctxt "model:account.cashflow.move.update.start,string:"
+msgid "Account Cashflow Move Update Start"
+msgstr "Actualizar los movimientos del flujo de caja"
+
+msgctxt "model:bank.account.cashflow,string:"
+msgid "Bank Account Cashflow"
+msgstr "Flujo de caja de la cuenta bancaria"
+
+msgctxt "model:ir.rule.group,name:rule_group_cash_flow_line"
+msgid "User in companies"
+msgstr "Usuario en las empresas"
+
+msgctxt "field:account.cashflow.line.forecast.context,cumulate_by_party:"
+msgid "Cumulate by Party"
+msgstr "Acumular por tercero"
+
+msgctxt "field:account.cashflow.line.forecast,opening:"
+msgid "Opening Balance"
+msgstr "Saldo inicial"
+
+msgctxt "field:account.cashflow.line.forecast,overdue:"
+msgid "Overdue"
+msgstr "Vencido"
+
+msgctxt "field:account.cashflow.move.update.start,sales:"
+msgid "Sales"
+msgstr "Ventas"
+
+msgctxt "field:account.cashflow.move.update.start,purchases:"
+msgid "Purchases"
+msgstr "Compras"
+
+msgctxt "field:account.cashflow.move.update.start,include_overdue:"
+msgid "Include Earlier Overdue Items"
+msgstr "Incluir los vencidos anteriores"
+
+msgctxt "help:account.cashflow.move.update.start,include_overdue:"
+msgid ""
+"Also include outstanding items already overdue and due before the selected "
+"date."
+msgstr ""
+"Incluye también los cobros y pagos pendientes que ya han vencido y tienen "
+"una fecha de vencimiento anterior a la indicada."
+
+msgctxt "help:account.cashflow.move.update.start,invoices:"
+msgid ""
+"Include outstanding amounts from posted, unreconciled entries with a due "
+"date."
+msgstr ""
+"Incluye los importes pendientes de los apuntes contabilizados y no "
+"conciliados que tienen fecha de vencimiento."
+
+msgctxt "help:account.cashflow.move.update.start,sales:"
+msgid ""
+"Include expected receipts for uninvoiced quantities on confirmed sales "
+"orders and those in progress."
+msgstr ""
+"Incluye los cobros previstos por las cantidades pendientes de facturar de "
+"los pedidos de venta confirmados o en proceso."
+
+msgctxt "help:account.cashflow.move.update.start,purchases:"
+msgid ""
+"Include expected payments for uninvoiced quantities on confirmed purchase "
+"orders and those in progress."
+msgstr ""
+"Incluye los pagos previstos por las cantidades pendientes de facturar de los"
+" pedidos de compra confirmados o en proceso."
